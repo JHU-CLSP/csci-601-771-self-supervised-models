@@ -1,0 +1,41 @@
+Handout 24 figure provenance
+
+Source deck: 22-23.efficiency_revised.pdf
+SHA-256: 8e2345ad3a03d0a50923dc338b84a7bbeb7f813cb6de77cfcafc4223efce979f
+Scope: printed slides 1-67 = PDF pages 1-61. Printed 20 and 62-66 are
+absent; printed 68 starts PDF page 62. Bonus slides 50 and 52 are enrichment, not tested in class.
+
+24-gqa.png: native 1544 x 590 pixels, extracted without resampling with
+pdfimages -f 52 -l 52 -png; PDF object 386, printed slide 53.
+Original: Ainslie et al., GQA: Training Generalized Multi-Query Transformer
+Models from Multi-Head Checkpoints (2023), Figure 2.
+https://arxiv.org/html/2305.13245v3
+
+24-mla.jpg: native 2018 x 582 pixels, extracted without resampling with
+pdfimages -f 56 -l 56 -j; PDF object 423, printed slide 57.
+Original: DeepSeek-V2 (2024), Figure 3.
+https://arxiv.org/html/2405.04434v5
+The caption explicitly notes that the content-latent schematic does not
+include the separate positional-key payload counted in the text.
+
+24-roofline.svg: original vector schematic. Hypothetical C = 100 TFLOP/s,
+bandwidth = 1 TB/s. Original weight-reuse projection examples at D = 1024,
+e = 2 and t = 1, 16; all are analytic ceilings, not benchmark measurements.
+
+24-full.svg, 24-window.svg, 24-sinks.svg: original vector attention graphs
+on positions 0-11. Window W = 4 includes self. Sink policy keeps first 2
+plus last 4, counting overlap once and never permitting future positions.
+Blue = allowed attention pair; grey = excluded past; white = future.
+
+Interactive diagrams in widgets/efficiency.js are original implementations
+of the handout's explicit formulas and use no remote assets or services.
+
+fig-generation24 (HTML/CSS figure): original responsive four-call timeline,
+showing a prompt prefill and three cached decode steps producing y1-y4.
+Each cache snapshot includes processed tokens only, before the next sample
+is processed. No model-specific cache API or performance measurement implied.
+
+w-generation: original symbolic generation state machine, alternating model
+calls and samples. Three prompt tokens; selectable 2, 4, or 6 output tokens.
+Sampled tokens enter K/V only after a subsequent model call. Full causal
+attention, no eviction, no real model execution. Static timeline is retained.

@@ -1194,3 +1194,96 @@ against independent formulas, finite-difference prompt-gradient check, and bonus
 wavelength-ratio checks. Mobile/desktop screenshots and the updated print proof
 were reviewed; all previous browser/lab checks still pass. Bonus material remains
 outside the core timed practice set.
+
+### Handout #24 — Efficiency and KV Caches
+
+`24.efficiency.html` covers **printed slides 1–67** of
+`../slides/22-23.efficiency_revised.pdf`, corresponding to **PDF pages 1–61**.
+Printed slide 20 and 62–66 are absent. Printed 68 / PDF 62 begins Efficient
+Decoding; prefix caching, serving systems, and distributed training are left
+for the next lecture. The pre-existing course schedule split is preserved,
+and the #24 reading cell now links this handout.
+
+Core sections 1–7 explain resource/objective distinctions, FLOPs versus FLOP/s,
+idealized matrix traffic, explicit leading block FLOPs, prefill versus decode
+and known-response scoring, cache axes/units, roofline bounds, window/eviction
+semantics, sinks, MQA/GQA, and MLA. A single numerical example connects cache
+capacity, bandwidth, and quality assumptions. Section 8 supplies five core-only
+practice questions, 20 points / 20–25 minutes, with marking guides. All 18
+exercises have solutions: ten core reading questions, five timed questions,
+one optional lab question, and two optional bonus questions.
+
+The deck's Bonus slides 50 (Native Sparse Attention) and 52 (MQA code) are
+explicitly labeled bonus / not tested in class in the reading guide and
+section-10 headings, disclosures, and questions. They are good-to-know enrichment.
+They are not prerequisites for core practice. Section 9's CPU lab is optional
+to run; its cache/grouping and latent-algebra principles are core. The default
+lab command runs core checks only; `--bonus` enables optional MQA examples.
+
+The handout qualifies full-square versus causal-kernel counts, dense arithmetic
+versus score storage, capacity versus bandwidth, logical versus allocated KV
+memory, cache payload versus speedup, local graph reachability versus recall,
+sink stability versus historical retrieval, shared heads versus scalar width,
+and exact identities within a learned low-rank model versus arbitrary MHA
+conversion. MLA counts the joint latent once plus the decoupled positional key;
+its 2.25 equivalent-head figure is a dimension-specific accounting ratio.
+
+Two native slide figures (GQA and MLA) are extracted without resampling, with
+primary-paper attribution. Four original vector diagrams show the roofline
+and full/window/sink attention graphs. See `images/efficiency/SOURCES.txt` for
+provenance, source-deck hash, extraction commands, and dimensions. Offline local
+widgets in `widgets/efficiency.js` explore projection reuse/roofline limits and
+KV representation/position policies. Static text, worked examples, and diagrams
+retain the explanations in print and without JavaScript.
+
+Validation: `python3 labs/24_efficiency_checks.py` and the explicit `--bonus`
+command pass. Checks include full-causal/cached parity; an independently expanded
+GQA reference; a shape-valid wrong-head-map mutation; latent key/value algebra;
+FLOPs/bytes/roofline calculations; cache payloads and units; overlapping position
+sets; decode sums; softmax renormalization; and explicit local-graph reachability.
+The displayed Python function matches the lab by AST. Local assets/fragments,
+unique IDs, and the course #24 link pass. Chromium checks 45 roofline fixtures
+and 540 cache configurations against independent formulas/position-set unions;
+math/images, scoped answer toggles, checklist persistence, core/bonus separation,
+1280/390/320-pixel layouts, print overflow, and no-JavaScript disclosures pass,
+with no browser errors or remote asset requests. Desktop/mobile widgets and all
+pages of the expanded 19-page print proof are visually reviewed. Existing edits to the
+course schedule and mid-training deck are preserved.
+
+
+A responsive original prefill/decode timeline makes the sampled-token versus
+processed-token cache boundary explicit (four output tokens, four calls).
+Section 7 also summarizes each optimization's actual mechanism, unchanged
+costs, and quality/implementation tradeoffs. The mechanism table distinguishes
+exact tiled attention from graph-changing sparsity, and latent compression
+from an assumed proportional arithmetic saving. These are core clarifications;
+all bonus labels and the five-question core-only practice set are preserved.
+
+
+The generation timeline now has an offline step-through companion. Model calls
+and sampling are separate actions: only a model call appends K/V. Students can
+predict cache changes, step backward, reset, and vary the requested output count
+(2/4/6). The final sample remains visibly outside K/V when generation stops.
+The original four-call timeline is a static disclosure, open without JavaScript
+and expanded for print. All interactions are symbolic; no model or service runs.
+
+Walkthrough validation: all 24 forward transitions across 2/4/6-output runs
+and every reverse transition pass; sampling is exercised with keyboard Enter.
+Cache growth is checked independently: prompt processing adds three entries,
+each later model call adds one, and sampling adds none. Stop, reset, output-count
+changes, 1280/390/320-pixel layouts, no-JavaScript static disclosure, print hiding,
+and unchanged core-only practice / untested bonus labels also pass.
+
+
+Final editorial review tightened resource-to-bandwidth and window-to-coordinate
+transitions, shortened repeated caveats/captions, made head indexing explicitly
+zero-based, and clarified shifted teacher-forced scoring inputs and vocabulary
+normalization costs. The generation walkthrough's stopped state now labels the
+model-call control "No further model call." Required content, five core practice
+questions, and explicit not-tested bonus boundaries are preserved.
+
+The final pass reverified all numerical lab checks (including the optional path),
+code/HTML parity, IDs, links/assets, source-deck hash, all 18 exercise solutions,
+core/bonus separation, and desktop/mobile/print/no-JavaScript rendering. The new
+scoring equations are split into per-token and sequence log probabilities to
+stay readable on narrow screens. No additional assessed topics were introduced.
